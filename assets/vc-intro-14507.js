@@ -1,27 +1,38 @@
 (() => {
   const film = document.getElementById('vc-intro');
-  if (!film) return;
   const sound = document.getElementById('vc-audio');
   const skip = document.getElementById('vc-skip');
+  const logo = document.getElementById('vc-logo');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const key = 'vitracell.intro.14507';
-  const finish = () => {
+  let pending = true, visible = !('IntersectionObserver' in window), attempt = 0;
+  function finish() {
+    ++attempt;
+    pending = false;
     film.pause();
     film.hidden = skip.hidden = sound.hidden = true;
-  };
-  const label = () => { sound.textContent = film.muted ? 'Sound on' : 'Mute'; };
-  const play = async () => {
+  }
+  function label() { sound.textContent = film.muted ? 'Sound on' : 'Mute'; }
+  async function start() {
+    const id = ++attempt;
+    pending = false;
+    film.hidden = false;
+    film.muted = false;
+    film.currentTime = 0;
+    label();
     try { await film.play(); }
-    catch (err) {
-      if (film.hidden || err.name === 'AbortError') return;
-      if (film.muted || err.name !== 'NotAllowedError') { finish(); return; }
+    catch {
+      if (id !== attempt) return;
       film.muted = true;
       label();
-      try { await film.play(); } catch { finish(); }
+      try { await film.play(); }
+      catch { if (id === attempt) finish(); }
     }
-  };
+  }
+  function check() {
+    if (pending && visible && !document.hidden && !motion.matches) start();
+  }
   film.onplaying = () => {
-    try { sessionStorage.setItem(key,'1'); } catch {}
+    if (film.hidden) return;
     label();
     sound.hidden = skip.hidden = false;
   };
@@ -31,22 +42,21 @@
   };
   film.onerror = skip.onclick = finish;
   sound.onclick = () => {
-    if (film.muted) {
-      film.muted = false;
-      film.currentTime = 0;
-      play();
-    } else film.muted = true;
-    label();
+    if (film.muted) start();
+    else { film.muted = true; label(); }
   };
-  window.addEventListener('pagehide',finish);
+  logo.onclick = start;
+  window.addEventListener('pagehide', finish);
+  window.addEventListener('pageshow', e => {
+    if (e.persisted) { pending = true; check(); }
+  });
+  document.addEventListener('visibilitychange',check);
   motion.addEventListener?.('change', () => { if (motion.matches) finish(); });
-  function start() {
-    if (motion.matches || film.error) return;
-    try { if (sessionStorage.getItem(key)) return; } catch {}
-    film.hidden = false;
-    film.src = '/assets/vitracell-intro-14507.mp4';
-    play();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      visible = entries[entries.length-1].intersectionRatio >= .25;
+      check();
+    }, {threshold:.25}).observe(logo);
   }
-  if (document.hidden) document.addEventListener('visibilitychange',start,{once:true});
-  else start();
+  check();
 })();

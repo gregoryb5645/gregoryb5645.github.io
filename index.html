@@ -37,6 +37,8 @@
 
 <style>
 #top .vc-identity{position:relative;display:grid;place-items:center;align-self:center;min-width:0;background:#031c2c}
+.vc-identity #vc-logo{padding:0;border:0;background:none;cursor:pointer;display:grid;grid-area:1/1;width:100%}
+.vc-identity #vc-logo:focus-visible{outline:3px solid #67f5dc;outline-offset:-3px}
 .vc-identity img,.vc-identity video{grid-area:1/1;width:100%;height:auto;aspect-ratio:1;object-fit:contain;display:block}
 .vc-identity video{z-index:1}
 .vc-identity [hidden]{display:none}
@@ -50,7 +52,7 @@
  #top .hero-actions{margin-top:18px}
 }
 </style>
-<script defer src="/assets/vc-intro-14507.js"></script>
+<script defer src="/assets/vc-intro-14507.js?v=2"></script>
 </head>
 <body>
 <main><script type="application/ld+json">{
@@ -87,8 +89,8 @@
 <p class="hero-note">Network in development · Research use only · No clinical claims</p>
 </div>
 <div class="vc-identity">
-<img src="/assets/vitracell-mark-14507.webp" alt="VitraCell hummingbird" fetchpriority="high" width="720" height="720">
-<video hidden id="vc-intro" playsinline preload="none" disablepictureinpicture aria-label="A teal hummingbird flies through a trail of gold light as a short musical cue plays."></video>
+<button type="button" id="vc-logo" aria-label="Replay VitraCell animation with sound" title="Replay with sound"><img src="/assets/vitracell-mark-14507.webp" alt="VitraCell hummingbird" fetchpriority="high" width="720" height="720"></button>
+<video hidden id="vc-intro" style="pointer-events:none" playsinline preload="metadata" src="/assets/vitracell-intro-14507.mp4" disablepictureinpicture aria-label="A teal hummingbird flies through a trail of gold light as a short musical cue plays."></video>
 <div class="vc-intro-actions"><button hidden id="vc-audio" type="button">Sound on</button><button hidden id="vc-skip" type="button">Skip intro</button></div>
 </div></section>
 <section class="vc-section av-method" id="ai-validation"><div class="article-shell"><p class="eyebrow">Our proposed validation framework</p><h2>Resolve the scientific question. Do not simply buy an experiment.</h2><p class="av-intro">Model-generated findings need independent scrutiny and a plan capable of producing a meaningful positive, negative or inconclusive result. VitraCell proposes to manage the evidence workflow and contribute substantive analytical work, while qualified investigators lead experimental science.</p><div class="av-steps"><article><span class="av-step-index">01</span><h3>Assess</h3><p>Check evidence, novelty, reproducibility and alternative explanations.</p></article><article><span class="av-step-index">02</span><h3>Design</h3><p>Agree on a falsifiable question, comparators, controls and acceptance criteria.</p></article><article><span class="av-step-index">03</span><h3>Execute</h3><p>Match the study to qualified partners, confirm scope and oversee agreed milestones.</p></article><article><span class="av-step-index">04</span><h3>Verify</h3><p>Integrate traceable evidence, uncertainties and an independently reviewed disposition.</p></article></div><div class="av-actionline"><a class="button button-primary" href="/services/ai-validation.html">Explore AI validation →</a><a href="/insights/ai-discovery-validation.html">Why the next bottleneck is experimental evidence →</a></div></div></section>
