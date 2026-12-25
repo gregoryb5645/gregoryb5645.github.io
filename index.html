@@ -52,8 +52,26 @@
  #top .hero-actions{margin-top:18px}
 }
 .vc-identity video[hidden]{display:none!important}
+
+#top .vc-identity{grid-template-columns:minmax(0,1fr)}
+.vc-identity .vc-intro-actions{justify-content:flex-end;gap:6px}
+#vc-skip{display:grid;place-items:center;width:42px;padding:0}
+#vc-skip[hidden]{display:none}
+#vc-experiment{grid-area:2/1;display:grid;place-items:center;gap:7px;padding:16px 6px 21px;width:100%;background:linear-gradient(#031c2c,#00141e);color:white;border:none;cursor:pointer;font:500 clamp(15px,1.35vw,21px)/1.35 system-ui;text-align:center;text-wrap:balance;min-height:94px}
+#vc-experiment[hidden]{display:none}
+#vc-trial{display:flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.15em;color:#ffdc8e;font:700 11px/1.3 system-ui}
+#vc-trial:before,#vc-trial:after{content:"";height:1px;width:22px;background:currentColor}
+#vc-experiment:focus-visible{outline:2px solid #67f5dc;outline-offset:-3px}
+.vc-beat{grid-area:1/1;position:relative;z-index:2;pointer-events:none;align-self:start;justify-self:start;top:39%;left:56%;width:6px;height:6px;border-radius:50%;color:#ffe7ab;background:currentColor;box-shadow:0 0 10px 3px #ffca5a}
+.vc-beat:before,.vc-beat:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid currentColor;animation:humRing 2.6s ease-out infinite}
+.vc-beat:after{animation-delay:.48s}
+@keyframes humRing{0%{transform:scale(.3);opacity:0}15%{opacity:1}75%,100%{transform:scale(3.2);opacity:0}}
+.vc-identity:has(#vc-logo:hover) #vc-question,#vc-experiment:hover #vc-question{color:#8df7e7}
+.vc-identity[data-active] .vc-beat,.vc-identity[data-paused] .vc-beat{display:none}
+@media(prefers-reduced-motion:reduce){.vc-beat{display:none}}
+@media(max-width:960px){#vc-experiment{font-size:16px;min-height:88px;padding:9px 4px 13px}}
 </style>
-<script defer src="/assets/vc-motion-8.js"></script>
+<script defer src="/assets/vc-hum-9.js"></script>
 </head>
 <body>
 <main><script type="application/ld+json">{
@@ -90,9 +108,14 @@
 <p class="hero-note">Network in development · Research use only · No clinical claims</p>
 </div>
 <div class="vc-identity">
-<button type="button" id="vc-logo" aria-label="Replay VitraCell animation with sound" title="Replay with sound"><picture style="display:grid"><source media="(prefers-reduced-motion: reduce)" srcset="/assets/vitracell-mark-14507.webp"><img src="/assets/hummingbird-motion-8.webp" alt="VitraCell hummingbird" fetchpriority="high" width="720" height="720"></picture></button>
+<button type="button" id="vc-logo" aria-label="Replay VitraCell animation with sound" aria-describedby="vc-question"><picture style="display:grid"><source media="(prefers-reduced-motion: reduce)" srcset="/assets/vitracell-mark-14507.webp"><img src="/assets/hummingbird-motion-8.webp" alt="VitraCell hummingbird" fetchpriority="high" width="720" height="720"></picture></button>
 <video hidden id="vc-intro" style="pointer-events:none" playsinline preload="metadata" src="/assets/vitracell-intro-14507.mp4" disablepictureinpicture aria-label="A teal hummingbird flies through a trail of gold light as a short musical cue plays."></video>
-<div class="vc-intro-actions"><button hidden id="vc-audio" type="button">Sound on</button><button hidden id="vc-skip" type="button">Pause animation</button></div>
+<div class="vc-intro-actions"><button hidden id="vc-audio" type="button">Mute</button><button hidden id="vc-skip" type="button" aria-label="Pause animation" title="Pause animation"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h3v12H3zm7 0h3v12h-3z"/></svg></button></div>
+<span class="vc-beat" aria-hidden="true"></span>
+<button hidden type="button" id="vc-experiment" aria-controls="vc-intro">
+<span id="vc-trial">A one-finger experiment</span>
+<span id="vc-question" aria-live="polite">Can you make the hummingbird hum?</span>
+</button>
 </div></section>
 <section class="vc-section av-method" id="ai-validation"><div class="article-shell"><p class="eyebrow">Our proposed validation framework</p><h2>Resolve the scientific question. Do not simply buy an experiment.</h2><p class="av-intro">Model-generated findings need independent scrutiny and a plan capable of producing a meaningful positive, negative or inconclusive result. VitraCell proposes to manage the evidence workflow and contribute substantive analytical work, while qualified investigators lead experimental science.</p><div class="av-steps"><article><span class="av-step-index">01</span><h3>Assess</h3><p>Check evidence, novelty, reproducibility and alternative explanations.</p></article><article><span class="av-step-index">02</span><h3>Design</h3><p>Agree on a falsifiable question, comparators, controls and acceptance criteria.</p></article><article><span class="av-step-index">03</span><h3>Execute</h3><p>Match the study to qualified partners, confirm scope and oversee agreed milestones.</p></article><article><span class="av-step-index">04</span><h3>Verify</h3><p>Integrate traceable evidence, uncertainties and an independently reviewed disposition.</p></article></div><div class="av-actionline"><a class="button button-primary" href="/services/ai-validation.html">Explore AI validation →</a><a href="/insights/ai-discovery-validation.html">Why the next bottleneck is experimental evidence →</a></div></div></section>
 <section class="vc-section vc-section--tint av-collaboration" id="network"><div class="article-shell vc-feature"><div><p class="eyebrow">Founding laboratory relationships</p><h2>One network. Complementary expertise.</h2><p>VitraCell is seeking academic investigators, independent laboratories and specialized research providers to establish an initial project-based network. We would bring qualified research questions, defined project scopes and analytical support; partners would bring scientific expertise, facilities and verified execution.</p><div class="hero-actions"><a class="button button-primary" href="/partners/validation-network.html">View the partnership invitation →</a></div></div><div class="av-network" aria-label="Proposed collaboration model"><div class="av-node av-node-top">Research sponsor or conjecture</div><span class="av-connector" aria-hidden="true">↓</span><div class="av-node av-node-main"><strong>VitraCell</strong><small>Evidence assessment · project development · data integration</small></div><span class="av-connector" aria-hidden="true">↓</span><div class="av-labs"><div>Genomics</div><div>Cell biology</div><div>Specialized assays</div></div><span class="av-connector" aria-hidden="true">↓</span><div class="av-node av-node-record">Reproducible validation record</div><p>Proposed model; no partners or capacity are represented as confirmed.</p></div></div></section><section class="vc-section" id="validation"><div class="article-shell vc-feature"><div><p class="eyebrow">Existing science · Recovery-01</p><h2>The missing information is what happens between treatment and fate.</h2><p>Some cells die, others persist, and some resume growth. Conventional endpoints may not capture the history of an individual surviving cell.</p><p>Our proposed Recovery-01 study tests whether early longitudinal measurements improve prediction of later recovery against baseline and endpoint comparators, using independent experiments and verified outcomes.</p><p><strong>Research status:</strong> incremental predictive value has not been demonstrated.</p><a class="button button-primary" href="/insights/recovery-01.html">Explore Recovery-01 →</a></div><figure class="vc-figure"><svg viewBox="0 0 540 300" role="img" aria-label="Conceptual trajectories showing distinct outcomes after treatment"><g fill="none" stroke="#71929e"><path d="M48 24V248H505"/><path d="M145 24V248" stroke-dasharray="5 5"/></g><rect x="145" y="24" width="150" height="224" fill="#6dd6c8" opacity=".06"/><g fill="none" stroke-width="4" stroke-linecap="round"><path d="M48 86H145C188 86 193 175 248 156S355 62 465 48" stroke="#6de3b9"/><path d="M48 86H145C188 86 193 175 248 171S355 165 465 166" stroke="#e6ba69"/><path d="M48 86H145C188 86 193 175 248 195S355 234 465 238" stroke="#e68181"/></g><g fill="#d7eded" font-family="system-ui,sans-serif" font-size="13"><text x="152" y="17">Drug exposure</text><text x="150" y="270">Early response</text><text x="410" y="270">Later fate</text><text x="48" y="270">Baseline</text><text x="465" y="39" text-anchor="end" fill="#6de3b9">Regrowth</text><text x="465" y="155" text-anchor="end" fill="#e6ba69">Persistence</text><text x="465" y="228" text-anchor="end" fill="#e68181">Death</text><text transform="translate(15 160) rotate(-90)" text-anchor="middle">Illustrative response</text></g></svg><figcaption>Conceptual response trajectories — not experimental data or a validated prediction model.</figcaption></figure></div><div id="state-to-fate"></div></section>
