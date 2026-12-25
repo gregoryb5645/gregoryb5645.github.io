@@ -50,13 +50,19 @@
   window.addEventListener('pageshow', e => {
     if (e.persisted) { pending = true; check(); }
   });
-  document.addEventListener('visibilitychange',check);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { finish(); pending = true; }
+    else check();
+  });
   motion.addEventListener?.('change', () => { if (motion.matches) finish(); });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(entries => {
-      visible = entries[entries.length-1].intersectionRatio >= .25;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) { finish(); pending = true; visible = false; }
+        else if (entry.intersectionRatio >= .25) visible = true;
+      }
       check();
-    }, {threshold:.25}).observe(logo);
+    }, {threshold:[0,.25]}).observe(logo);
   }
   check();
 })();
