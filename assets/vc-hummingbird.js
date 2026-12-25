@@ -44,7 +44,7 @@
         label.style.justifyContent = 'space-between';
         label.style.gap = '16px';
       }
-      clip.src = '/assets/hummingbird.mp4';
+      clip.src = '/assets/hummingbird.mp4?v=14506';
       target.appendChild(clip);
       clip.play().catch(clear);
     };
